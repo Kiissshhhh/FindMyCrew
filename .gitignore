@@ -73,3 +73,38 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Server
+server/.env
+
+#Secrets
+# Firebase Admin SDK private credentials
+/server/secrets/
+
+
+# Local credentials and environment files
+Credentials.txt
+.env
+.env.*
+!.env.example
+**/Credentials.txt
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Firebase private keys
+serviceAccountKey.json
+firebase-adminsdk*.json
+
+# Local IDE files
+.vscode/
+
+!**/debug.keystore
+
+
+# Backend compiled output
+server/dist/
+
+android/app/debug.keystore

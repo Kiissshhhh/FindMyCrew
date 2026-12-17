@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "770531733212",
+    "project_id": "find-my-crew-12837",
+    "storage_bucket": "find-my-crew-12837.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:770531733212:android:753ba76d8a09ed3590ce19",
+        "android_client_info": {
+          "package_name": "com.findmycrew"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfuliJAEDZpez7HL2IL8OwQuYzdvZd8gE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

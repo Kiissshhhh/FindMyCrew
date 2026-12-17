@@ -1,97 +1,185 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# FindMyCrew 📍
 
-# Getting Started
+**A real-time, invite-only location-sharing Android application built with React Native, Firebase, Socket.IO, and MongoDB.**
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+FindMyCrew helps friends stay connected by sharing their live locations within private crews. Members can create a crew, invite friends using a unique code, and view each other's locations on an interactive map.
 
-## Step 1: Start Metro
+## ✨ Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **Phone Authentication:** Secure sign-in using Firebase Phone Authentication.
+- **Private Crews:** Create crews and invite friends using unique invite codes.
+- **Real-Time Location Sharing:** Share and receive live location updates using Socket.IO.
+- **Background Location Tracking:** Continue sharing location while the app is minimized or the screen is locked, using an Android foreground service.
+- **Interactive Maps:** View crew members on a map with OpenStreetMap.
+- **Location Controls:** Start, pause, resume, and stop location sharing.
+- **Dark UI:** A clean interface with a dark forest-green theme.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## 🛠️ Tech Stack
 
-```sh
-# Using npm
-npm start
+| Area | Technologies |
+|---|---|
+| Mobile Application | React Native, TypeScript |
+| Authentication | Firebase Phone Authentication |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | MongoDB Atlas, Mongoose |
+| Real-Time Communication | Socket.IO |
+| Location Services | Geolocation Service, Android Foreground Service |
+| Maps | OpenStreetMap, WebView |
+| Android | Java/Kotlin native configuration, Gradle |
 
-# OR using Yarn
-yarn start
+## 📁 Project Structure
+
+```text
+FindMyCrew/
+├── android/
+├── ios/
+├── server/
+│   ├── secrets/              # Local Firebase credentials (not committed)
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── utils/
+│       └── server.ts
+├── src/
+│   ├── screens/
+│   └── services/
+├── App.tsx
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
 
-## Step 2: Build and run your app
+## ⚙️ Getting Started
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js 22.11 or newer
+- npm
+- Android Studio
+- Android SDK and an Android emulator or physical device
+- Java Development Kit
+- Firebase project with Phone Authentication enabled
+- MongoDB Atlas account or a MongoDB instance
 
-```sh
-# Using npm
-npm run android
+### 1. Clone the Repository
 
-# OR using Yarn
-yarn android
+```bash
+git clone https://github.com/Kiissshhhh/FindMyCrew.git
+cd FindMyCrew
 ```
 
-### iOS
+### 2. Install Mobile Dependencies
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm install
 ```
 
-Then, and every time you update your native dependencies, run:
+### 3. Configure Firebase for Android
 
-```sh
-bundle exec pod install
+1. Create a Firebase project.
+2. Register your Android application using its package name: `com.findmycrew`.
+3. Enable Phone Authentication in Firebase Authentication.
+4. Download your `google-services.json` file.
+5. Place it inside:
+
+```text
+android/app/google-services.json
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### 4. Configure the Backend
 
-```sh
-# Using npm
-npm run ios
+Navigate to the backend directory:
 
-# OR using Yarn
-yarn ios
+```bash
+cd server
+npm install
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Create a `.env` file inside `server/`:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+```
 
-## Step 3: Modify your app
+Create a Firebase service account:
 
-Now that you have successfully run the app, let's make changes!
+1. Open Firebase Console.
+2. Navigate to Project Settings → Service Accounts.
+3. Generate a private key.
+4. Save the downloaded JSON file as:
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+```text
+server/secrets/firebase-service-account.json
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+**Important:** Never commit your `.env` file or Firebase service-account credentials.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### 5. Start the Backend
 
-## Congratulations! :tada:
+From the `server` directory:
 
-You've successfully run and modified your React Native App. :partying_face:
+```bash
+npm run dev
+```
 
-### Now what?
+The backend defaults to port `5000`.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### 6. Configure the Mobile Backend Connection
 
-# Troubleshooting
+Update the API and Socket.IO server addresses in the mobile application to point to your backend.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+For an Android emulator, the host machine's localhost is accessible through:
 
-# Learn More
+```text
+http://10.0.2.2:5000
+```
 
-To learn more about React Native, take a look at the following resources:
+For a physical Android device, use your computer's reachable local network IP address or a deployed backend URL.
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### 7. Run the Android Application
+
+Open a separate terminal in the project root.
+
+Start Metro:
+
+```bash
+npx react-native start --port 8082
+```
+
+Open another terminal and run:
+
+```bash
+npx react-native run-android --port 8082
+```
+
+Make sure the backend is running before testing authentication and crew features.
+
+## 🔐 Security Notes
+
+- Firebase service-account credentials are excluded from version control.
+- Environment files and local credentials must never be committed.
+- Configure appropriate Firebase security settings and MongoDB access controls.
+- Use a properly secured backend deployment for production.
+
+## 🚀 Future Improvements
+
+- Production backend deployment.
+- Improved battery optimization and location accuracy.
+- Push notifications for crew activity.
+- More detailed location-sharing controls.
+- Additional map and navigation improvements.
+
+## 👨‍💻 Author
+
+**Kishu Jain**
+
+- GitHub: [Kiissshhhh](https://github.com/Kiissshhhh)
+- LinkedIn: [kishu-jain](https://www.linkedin.com/in/kishu-jain/)
+
+---
+
+*FindMyCrew — Stay connected, wherever you are.*
